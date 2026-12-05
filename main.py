@@ -15,8 +15,12 @@ CALL = (
     "twice at the same ceiling, day still -12% - resistance wins this round."
 )
 
+LIMIT = 160  # the contest's character cap for the call line
+
 
 def main() -> None:
+    if len(CALL) > LIMIT:
+        raise SystemExit(f"call is {len(CALL)} chars, limit is {LIMIT}")
     out = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out.mkdir(parents=True, exist_ok=True)
     (out / "entry.txt").write_text(CALL + "\n", encoding="utf-8")
